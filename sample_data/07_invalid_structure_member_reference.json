@@ -1,0 +1,65 @@
+{
+  "name": "Invalid truss (dangling member reference)",
+  "description": "Member 2 references node 9, which does not exist. Validation rejects the definition with MEMBER_INVALID_NODE and no analysis is attempted.",
+  "category": "Invalid input",
+  "nodes": [
+    {
+      "id": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "label": "A"
+    },
+    {
+      "id": 2,
+      "x": 4.0,
+      "y": 0.0,
+      "label": "B"
+    },
+    {
+      "id": 3,
+      "x": 2.0,
+      "y": 3.0,
+      "label": "C"
+    }
+  ],
+  "members": [
+    {
+      "id": 1,
+      "nodes": [
+        1,
+        2
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 2,
+      "nodes": [
+        2,
+        9
+      ],
+      "EA": 20000.0
+    }
+  ],
+  "supports": [
+    {
+      "id": 1,
+      "node": 1,
+      "type": "pin"
+    },
+    {
+      "id": 2,
+      "node": 2,
+      "type": "roller",
+      "axis": "y"
+    }
+  ],
+  "loads": [
+    {
+      "id": 1,
+      "node": 3,
+      "magnitude": 10.0,
+      "angle_deg": -90.0,
+      "label": "10 kN ↓ at C"
+    }
+  ]
+}

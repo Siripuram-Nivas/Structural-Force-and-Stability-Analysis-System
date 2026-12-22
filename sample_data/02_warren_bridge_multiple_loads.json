@@ -1,0 +1,168 @@
+{
+  "name": "Warren bridge (multiple loads)",
+  "description": "Determinate Warren girder, 7 nodes / 11 members, two 20 kN downward panel loads, pinned at B0, roller at B3.",
+  "category": "Determinate truss",
+  "nodes": [
+    {
+      "id": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "label": "B0"
+    },
+    {
+      "id": 2,
+      "x": 4.0,
+      "y": 0.0,
+      "label": "B1"
+    },
+    {
+      "id": 3,
+      "x": 8.0,
+      "y": 0.0,
+      "label": "B2"
+    },
+    {
+      "id": 4,
+      "x": 12.0,
+      "y": 0.0,
+      "label": "B3"
+    },
+    {
+      "id": 5,
+      "x": 2.0,
+      "y": 3.0,
+      "label": "T1"
+    },
+    {
+      "id": 6,
+      "x": 6.0,
+      "y": 3.0,
+      "label": "T2"
+    },
+    {
+      "id": 7,
+      "x": 10.0,
+      "y": 3.0,
+      "label": "T3"
+    }
+  ],
+  "members": [
+    {
+      "id": 1,
+      "nodes": [
+        1,
+        2
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 2,
+      "nodes": [
+        2,
+        3
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 3,
+      "nodes": [
+        3,
+        4
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 4,
+      "nodes": [
+        5,
+        6
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 5,
+      "nodes": [
+        6,
+        7
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 6,
+      "nodes": [
+        1,
+        5
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 7,
+      "nodes": [
+        5,
+        2
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 8,
+      "nodes": [
+        2,
+        6
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 9,
+      "nodes": [
+        6,
+        3
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 10,
+      "nodes": [
+        3,
+        7
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 11,
+      "nodes": [
+        7,
+        4
+      ],
+      "EA": 20000.0
+    }
+  ],
+  "supports": [
+    {
+      "id": 1,
+      "node": 1,
+      "type": "pin"
+    },
+    {
+      "id": 2,
+      "node": 4,
+      "type": "roller",
+      "axis": "y"
+    }
+  ],
+  "loads": [
+    {
+      "id": 1,
+      "node": 2,
+      "magnitude": 20.0,
+      "angle_deg": -90.0,
+      "label": "20 kN ↓ at B1"
+    },
+    {
+      "id": 2,
+      "node": 3,
+      "magnitude": 20.0,
+      "angle_deg": -90.0,
+      "label": "20 kN ↓ at B2"
+    }
+  ]
+}

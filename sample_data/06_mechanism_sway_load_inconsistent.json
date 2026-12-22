@@ -1,0 +1,87 @@
+{
+  "name": "Four-bar square panel (mechanism, sway load → inconsistent)",
+  "description": "The same four-bar mechanism loaded horizontally at C (node 3). The sway load excites the mechanism, so the equilibrium equations are inconsistent (rank([A|b]) > rank(A)) and no solution exists.",
+  "category": "Mechanism",
+  "nodes": [
+    {
+      "id": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "label": "A"
+    },
+    {
+      "id": 2,
+      "x": 4.0,
+      "y": 0.0,
+      "label": "B"
+    },
+    {
+      "id": 3,
+      "x": 4.0,
+      "y": 3.0,
+      "label": "C"
+    },
+    {
+      "id": 4,
+      "x": 0.0,
+      "y": 3.0,
+      "label": "D"
+    }
+  ],
+  "members": [
+    {
+      "id": 1,
+      "nodes": [
+        1,
+        2
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 2,
+      "nodes": [
+        2,
+        3
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 3,
+      "nodes": [
+        3,
+        4
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 4,
+      "nodes": [
+        4,
+        1
+      ],
+      "EA": 20000.0
+    }
+  ],
+  "supports": [
+    {
+      "id": 1,
+      "node": 1,
+      "type": "pin"
+    },
+    {
+      "id": 2,
+      "node": 2,
+      "type": "roller",
+      "axis": "y"
+    }
+  ],
+  "loads": [
+    {
+      "id": 1,
+      "node": 3,
+      "magnitude": 10.0,
+      "angle_deg": 0.0,
+      "label": "10 kN → horizontal sway load at C"
+    }
+  ]
+}

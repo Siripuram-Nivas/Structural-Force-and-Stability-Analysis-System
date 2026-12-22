@@ -1,0 +1,204 @@
+{
+  "name": "Pratt truss (vertical + wind loads)",
+  "description": "Determinate Pratt truss, 8 nodes / 13 members, three vertical panel loads and a 10 kN horizontal wind load at T1.",
+  "category": "Determinate truss",
+  "nodes": [
+    {
+      "id": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "label": "B0"
+    },
+    {
+      "id": 2,
+      "x": 4.0,
+      "y": 0.0,
+      "label": "B1"
+    },
+    {
+      "id": 3,
+      "x": 8.0,
+      "y": 0.0,
+      "label": "B2"
+    },
+    {
+      "id": 4,
+      "x": 12.0,
+      "y": 0.0,
+      "label": "B3"
+    },
+    {
+      "id": 5,
+      "x": 16.0,
+      "y": 0.0,
+      "label": "B4"
+    },
+    {
+      "id": 6,
+      "x": 4.0,
+      "y": 4.0,
+      "label": "T1"
+    },
+    {
+      "id": 7,
+      "x": 8.0,
+      "y": 4.0,
+      "label": "T2"
+    },
+    {
+      "id": 8,
+      "x": 12.0,
+      "y": 4.0,
+      "label": "T3"
+    }
+  ],
+  "members": [
+    {
+      "id": 1,
+      "nodes": [
+        1,
+        2
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 2,
+      "nodes": [
+        2,
+        3
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 3,
+      "nodes": [
+        3,
+        4
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 4,
+      "nodes": [
+        4,
+        5
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 5,
+      "nodes": [
+        6,
+        7
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 6,
+      "nodes": [
+        7,
+        8
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 7,
+      "nodes": [
+        2,
+        6
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 8,
+      "nodes": [
+        3,
+        7
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 9,
+      "nodes": [
+        4,
+        8
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 10,
+      "nodes": [
+        1,
+        6
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 11,
+      "nodes": [
+        6,
+        3
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 12,
+      "nodes": [
+        7,
+        4
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 13,
+      "nodes": [
+        8,
+        5
+      ],
+      "EA": 20000.0
+    }
+  ],
+  "supports": [
+    {
+      "id": 1,
+      "node": 1,
+      "type": "pin"
+    },
+    {
+      "id": 2,
+      "node": 5,
+      "type": "roller",
+      "axis": "y"
+    }
+  ],
+  "loads": [
+    {
+      "id": 1,
+      "node": 2,
+      "magnitude": 15.0,
+      "angle_deg": -90.0,
+      "label": "15 kN ↓ at B1"
+    },
+    {
+      "id": 2,
+      "node": 3,
+      "magnitude": 25.0,
+      "angle_deg": -90.0,
+      "label": "25 kN ↓ at B2"
+    },
+    {
+      "id": 3,
+      "node": 4,
+      "magnitude": 15.0,
+      "angle_deg": -90.0,
+      "label": "15 kN ↓ at B3"
+    },
+    {
+      "id": 4,
+      "node": 6,
+      "magnitude": 10.0,
+      "angle_deg": 0.0,
+      "label": "10 kN → wind at T1"
+    }
+  ]
+}

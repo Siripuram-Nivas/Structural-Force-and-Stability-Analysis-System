@@ -1,0 +1,10 @@
+{
+  "preset": "rotation",
+  "params": {
+    "theta_deg": 30.0
+  },
+  "force": {
+    "fx": 10.0,
+    "fy": 0.0
+  }
+}

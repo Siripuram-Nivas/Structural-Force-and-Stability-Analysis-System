@@ -1,0 +1,120 @@
+{
+  "name": "Invalid truss (disconnected member group)",
+  "description": "Two separate triangles that share no node. Each component is individually stable, but the truss as a whole is disconnected and must be rejected by validation.",
+  "category": "Invalid input",
+  "nodes": [
+    {
+      "id": 1,
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": 2,
+      "x": 4.0,
+      "y": 0.0
+    },
+    {
+      "id": 3,
+      "x": 2.0,
+      "y": 3.0
+    },
+    {
+      "id": 4,
+      "x": 10.0,
+      "y": 0.0
+    },
+    {
+      "id": 5,
+      "x": 14.0,
+      "y": 0.0
+    },
+    {
+      "id": 6,
+      "x": 12.0,
+      "y": 3.0
+    }
+  ],
+  "members": [
+    {
+      "id": 1,
+      "nodes": [
+        1,
+        2
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 2,
+      "nodes": [
+        1,
+        3
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 3,
+      "nodes": [
+        2,
+        3
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 4,
+      "nodes": [
+        4,
+        5
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 5,
+      "nodes": [
+        4,
+        6
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 6,
+      "nodes": [
+        5,
+        6
+      ],
+      "EA": 20000.0
+    }
+  ],
+  "supports": [
+    {
+      "id": 1,
+      "node": 1,
+      "type": "pin"
+    },
+    {
+      "id": 2,
+      "node": 2,
+      "type": "roller",
+      "axis": "y"
+    },
+    {
+      "id": 3,
+      "node": 4,
+      "type": "pin"
+    },
+    {
+      "id": 4,
+      "node": 5,
+      "type": "roller",
+      "axis": "y"
+    }
+  ],
+  "loads": [
+    {
+      "id": 1,
+      "node": 3,
+      "magnitude": 10.0,
+      "angle_deg": -90.0,
+      "label": "10 kN ↓ at first apex"
+    }
+  ]
+}

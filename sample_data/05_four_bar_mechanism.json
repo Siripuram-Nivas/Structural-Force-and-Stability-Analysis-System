@@ -1,0 +1,87 @@
+{
+  "name": "Four-bar square panel (mechanism, vertical load)",
+  "description": "A rectangle without a diagonal is a mechanism: rank(A) = 7 < 2n = 8. The vertical load at C is compatible with equilibrium, so the particular solution exists — but the structure is unstable and no force is claimed to be unique.",
+  "category": "Mechanism",
+  "nodes": [
+    {
+      "id": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "label": "A"
+    },
+    {
+      "id": 2,
+      "x": 4.0,
+      "y": 0.0,
+      "label": "B"
+    },
+    {
+      "id": 3,
+      "x": 4.0,
+      "y": 3.0,
+      "label": "C"
+    },
+    {
+      "id": 4,
+      "x": 0.0,
+      "y": 3.0,
+      "label": "D"
+    }
+  ],
+  "members": [
+    {
+      "id": 1,
+      "nodes": [
+        1,
+        2
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 2,
+      "nodes": [
+        2,
+        3
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 3,
+      "nodes": [
+        3,
+        4
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 4,
+      "nodes": [
+        4,
+        1
+      ],
+      "EA": 20000.0
+    }
+  ],
+  "supports": [
+    {
+      "id": 1,
+      "node": 1,
+      "type": "pin"
+    },
+    {
+      "id": 2,
+      "node": 2,
+      "type": "roller",
+      "axis": "y"
+    }
+  ],
+  "loads": [
+    {
+      "id": 1,
+      "node": 3,
+      "magnitude": 10.0,
+      "angle_deg": -90.0,
+      "label": "10 kN ↓ at C"
+    }
+  ]
+}

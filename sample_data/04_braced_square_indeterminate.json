@@ -1,0 +1,103 @@
+{
+  "name": "Braced square (indeterminate, degree 1)",
+  "description": "Stable but statically indeterminate to degree 1 (9 unknowns, 8 equations). STRUCTURA returns a minimum-norm representative X = A^+ B, flagged non-unique.",
+  "category": "Indeterminate truss",
+  "nodes": [
+    {
+      "id": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "label": "A"
+    },
+    {
+      "id": 2,
+      "x": 4.0,
+      "y": 0.0,
+      "label": "B"
+    },
+    {
+      "id": 3,
+      "x": 4.0,
+      "y": 3.0,
+      "label": "C"
+    },
+    {
+      "id": 4,
+      "x": 0.0,
+      "y": 3.0,
+      "label": "D"
+    }
+  ],
+  "members": [
+    {
+      "id": 1,
+      "nodes": [
+        1,
+        2
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 2,
+      "nodes": [
+        2,
+        3
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 3,
+      "nodes": [
+        3,
+        4
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 4,
+      "nodes": [
+        4,
+        1
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 5,
+      "nodes": [
+        1,
+        3
+      ],
+      "EA": 20000.0
+    },
+    {
+      "id": 6,
+      "nodes": [
+        2,
+        4
+      ],
+      "EA": 20000.0
+    }
+  ],
+  "supports": [
+    {
+      "id": 1,
+      "node": 1,
+      "type": "pin"
+    },
+    {
+      "id": 2,
+      "node": 2,
+      "type": "roller",
+      "axis": "y"
+    }
+  ],
+  "loads": [
+    {
+      "id": 1,
+      "node": 3,
+      "magnitude": 12.0,
+      "angle_deg": -90.0,
+      "label": "12 kN ↓ at C"
+    }
+  ]
+}

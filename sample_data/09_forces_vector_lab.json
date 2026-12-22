@@ -1,0 +1,55 @@
+{
+  "loads": [
+    {
+      "node": 3,
+      "magnitude": 10.0,
+      "angle_deg": -90.0,
+      "label": "10 kN ↓ at apex"
+    },
+    {
+      "node": 2,
+      "magnitude": 6.0,
+      "angle_deg": 30.0,
+      "label": "6 kN at 30°"
+    }
+  ],
+  "forces": [
+    {
+      "magnitude": 5.0,
+      "angle_deg": 0.0,
+      "label": "5 kN → +x"
+    },
+    {
+      "magnitude": 12.0,
+      "angle_deg": 90.0,
+      "label": "12 kN ↑ +y"
+    },
+    {
+      "magnitude": 13.0,
+      "angle_deg": -90.0,
+      "label": "13 kN ↓ −y"
+    },
+    {
+      "magnitude": 20.0,
+      "angle_deg": 233.13010235415598,
+      "label": "20 kN along the 3-4-5 vector (−3, −4)"
+    }
+  ],
+  "vectors": [
+    {
+      "fx": 1.0,
+      "fy": 0.0,
+      "fz": 0.0
+    },
+    {
+      "fx": 0.0,
+      "fy": 1.0,
+      "fz": 0.0
+    },
+    {
+      "fx": 1.0,
+      "fy": 1.0,
+      "fz": 0.0
+    }
+  ]
+}
