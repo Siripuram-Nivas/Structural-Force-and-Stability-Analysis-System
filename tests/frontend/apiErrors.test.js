@@ -1,5 +1,24 @@
 import { describe, expect, it } from 'vitest'
-import { ApiError, normalizeError } from '../../frontend/src/services/api'
+import { ApiError, normalizeError, resolveApiBaseUrl } from '../../frontend/src/services/api'
+
+describe('API base URL resolution', () => {
+  it('defaults to the relative /api prefix when VITE_API_URL is unset or blank', () => {
+    expect(resolveApiBaseUrl(undefined)).toBe('/api')
+    expect(resolveApiBaseUrl('')).toBe('/api')
+    expect(resolveApiBaseUrl('   ')).toBe('/api')
+  })
+
+  it('accepts a bare backend origin and appends /api once', () => {
+    expect(resolveApiBaseUrl('https://api.example.com')).toBe('https://api.example.com/api')
+    expect(resolveApiBaseUrl('https://api.example.com/')).toBe('https://api.example.com/api')
+  })
+
+  it('does not duplicate /api when it is already present', () => {
+    expect(resolveApiBaseUrl('https://api.example.com/api')).toBe('https://api.example.com/api')
+    expect(resolveApiBaseUrl('https://api.example.com/api/')).toBe('https://api.example.com/api')
+    expect(resolveApiBaseUrl('/api')).toBe('/api')
+  })
+})
 
 describe('API error normalisation', () => {
   it('keeps an existing ApiError untouched', () => {

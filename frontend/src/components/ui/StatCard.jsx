@@ -11,13 +11,13 @@ export function StatCard({ label, value, hint, icon: Icon, tone = 'neutral', cla
   return (
     <div className={`rounded-xl border border-line/40 bg-surface/75 px-3.5 py-3 ${className}`}>
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[10.5px] font-medium tracking-[0.09em] text-muted uppercase">{label}</p>
+        <p className="min-w-0 text-[10.5px] font-medium tracking-[0.09em] break-words text-muted uppercase">{label}</p>
         {Icon ? <Icon size={14} className="mt-0.5 shrink-0 text-muted/70" aria-hidden="true" /> : null}
       </div>
-      <p className={`${mono ? 'mono' : ''} ${small ? 'text-[18px]' : 'text-[22px]'} mt-1.5 leading-none font-medium ${TONES[tone] || TONES.neutral}`}>
+      <p className={`${mono ? 'mono' : ''} ${small ? 'text-[18px]' : 'text-[22px]'} mt-1.5 leading-none font-medium break-words ${TONES[tone] || TONES.neutral}`}>
         {value}
       </p>
-      {hint ? <p className="mt-1.5 text-[10.5px] leading-snug text-muted">{hint}</p> : null}
+      {hint ? <p className="mt-1.5 text-[10.5px] leading-snug break-words text-muted">{hint}</p> : null}
     </div>
   )
 }

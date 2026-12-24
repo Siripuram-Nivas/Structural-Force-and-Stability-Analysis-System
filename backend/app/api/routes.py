@@ -150,15 +150,30 @@ def _error_dict(exc: MathError) -> dict[str, Any]:
 # --------------------------------------------------------------------------------------
 @router.get("/health", tags=["system"])
 def health() -> dict[str, Any]:
-    """Liveness probe with version and module count."""
-    return {
-        "status": "ok",
-        "service": "STRUCTURA API",
-        "version": __version__,
-        "time": _now(),
-        "modules_loaded": len(MODULES),
-        "docs": "/docs",
-    }
+    """Liveness probe with version and module count.
+
+    Never fails with HTTP 500: every value here is computed locally and the
+    response is wrapped so a transient problem can never break the probe.
+    """
+    try:
+        return {
+            "status": "ok",
+            "service": "STRUCTURA API",
+            "version": __version__,
+            "time": _now(),
+            "modules_loaded": len(MODULES),
+            "docs": "/docs",
+        }
+    except Exception as exc:  # pragma: no cover - defensive; health must stay up
+        return {
+            "status": "degraded",
+            "service": "STRUCTURA API",
+            "version": __version__,
+            "time": _now(),
+            "modules_loaded": 0,
+            "docs": "/docs",
+            "error": str(exc),
+        }
 
 
 @router.get("/overview", tags=["system"])
@@ -489,7 +504,8 @@ def solve_compare(payload: schemas.CompareRequest) -> dict[str, Any]:
             )
         except MathError as exc:
             errors[key] = _error_dict(exc)
-            entries.append({"method": key, "method_name": SOLVER_DESCRIPTIONS[key], "kind": "iterative", "status": "error", "solution": None, "verified": False, "error": errors[key], "message": exc.message})
+            description = SOLVER_DESCRIPTIONS.get(key.replace("_", "-"), key)
+            entries.append({"method": key, "method_name": description, "kind": "iterative", "status": "error", "solution": None, "verified": False, "error": errors[key], "message": exc.message})
 
     # Agreement between every verified solver and the Gaussian reference (when unique).
     reference_solution = gaussian_result.get("solution") if gaussian_result else None

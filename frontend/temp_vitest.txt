@@ -1,0 +1,65 @@
+
+ RUN  v2.1.9 C:/Users/sirip/OneDrive/Desktop/New folder/Linear Algebra Essentials/Structural Force and Stability Analysis System/frontend
+
+(node:9380) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20880) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24884) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27364) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30620) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12328) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22648) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ Γ£ô ../tests/frontend/format.test.js (7 tests) 13ms
+ Γ£ô ../tests/frontend/structureReducer.test.js (9 tests) 21ms
+ Γ£ô ../tests/frontend/apiErrors.test.js (8 tests) 13ms
+ Γ£ô ../tests/frontend/verification.test.jsx (11 tests) 218ms
+ Γ£ô ../tests/frontend/matrixSolver.test.jsx (9 tests) 2755ms
+   Γ£ô <MatrixLabPage /> > analyses the default matrix on mount and renders the verified RREF, determinant, inverse and subspaces 389ms
+   Γ£ô <MatrixLabPage /> > shows a singular matrix honestly: determinant 0, no inverse, no green badge for the inverse 482ms
+   Γ£ô <EquationSolverPage /> > follows the selected tab: GaussΓÇôJordan and LU call their own endpoints 473ms
+   Γ£ô <EquationSolverPage /> > reports a diverged iterative method as unverified and refuses to show a solution vector 308ms
+   Γ£ô <EquationSolverPage /> > shows the converged iterative solution with iteration counts and a verified badge for a diagonally dominant system 307ms
+   Γ£ô <EquationSolverPage /> > compares all five solvers and marks each row with the backend verification result 309ms
+ Γ£ô ../tests/frontend/mathPages.test.jsx (19 tests) 2725ms
+   Γ£ô <PolynomialPage /> > auto-analyses the default cubic: exact roots, factored form, Vieta checks and honest reciprocal banner 432ms
+stderr | ../tests/frontend/structurePages.test.jsx > <DashboardPage /> > loads the overview, templates and saved projects and shows the active structure verdict
+Encountered two children with the same key, `triangle`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted ΓÇö the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `triangle`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted ΓÇö the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `triangle`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted ΓÇö the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `triangle`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted ΓÇö the behavior is unsupported and could change in a future version.
+
+stderr | ../tests/frontend/structurePages.test.jsx > <DashboardPage /> > loads the overview, templates and saved projects and shows the active structure verdict
+Encountered two children with the same key, `triangle`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted ΓÇö the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `triangle`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted ΓÇö the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `triangle`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted ΓÇö the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `triangle`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted ΓÇö the behavior is unsupported and could change in a future version.
+
+stderr | ../tests/frontend/structurePages.test.jsx > <DashboardPage /> > shows a retryable error banner when the workspace overview cannot be loaded
+Encountered two children with the same key, `triangle`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted ΓÇö the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `triangle`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted ΓÇö the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `triangle`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted ΓÇö the behavior is unsupported and could change in a future version.
+Encountered two children with the same key, `triangle`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted ΓÇö the behavior is unsupported and could change in a future version.
+
+ Γ£ô ../tests/frontend/structurePages.test.jsx (14 tests) 6724ms
+   Γ£ô <StructureDesignerPage /> > auto-analyses the active draft and shows the verified determinate verdict with A┬╖X = b 739ms
+   Γ£ô <StructureDesignerPage /> > loads a built-in template through /api/templates/:id after confirmation and re-solves 1175ms
+   Γ£ô <StructureDesignerPage /> > saves an unsaved draft with POST /api/structures and switches to the saved project 684ms
+   Γ£ô <StructureDesignerPage /> > shows the backend failure in an alert banner when automatic analysis is rejected 499ms
+   Γ£ô <ResultsReportsPage /> > explains that there is nothing to report for an empty draft 402ms
+   Γ£ô <ResultsReportsPage /> > refuses to report an invalid structure and never shows a green verification badge 412ms
+   Γ£ô <ResultsReportsPage /> > renders the verified report for a determinate truss: verdict, member forces, reactions and checks 610ms
+   Γ£ô <ResultsReportsPage /> > re-verifies on demand and reports a failed verification without any success claim 699ms
+   Γ£ô <ResultsReportsPage /> > marks an indeterminate truss as non-unique and only a minimum-norm representative 550ms
+   Γ£ô <DashboardPage /> > loads the overview, templates and saved projects and shows the active structure verdict 458ms
+
+ Test Files  7 passed (7)
+      Tests  77 passed (77)
+   Start at  11:06:26
+   Duration  11.52s (transform 2.94s, setup 2.32s, collect 7.39s, tests 12.47s, environment 12.34s, prepare 2.02s)
+

@@ -9,7 +9,23 @@ import axios from 'axios'
  * and are normalised into an ApiError instance.
  */
 
-const BASE_URL = import.meta.env.VITE_API_URL || '/api'
+/**
+ * Resolve the API base URL from VITE_API_URL.
+ *
+ * VITE_API_URL is baked into the browser bundle at build/start time. It may be
+ * either a full backend origin (https://api.example.com) or an origin that
+ * already ends in /api (https://api.example.com/api) — both resolve to the
+ * same `/api` prefix the backend mounts every route under. When unset, the
+ * relative `/api` is used: in development Vite proxies it to the backend
+ * (see vite.config.js), and on a same-origin deployment it hits that origin.
+ */
+export function resolveApiBaseUrl(raw) {
+  const value = String(raw ?? '').trim().replace(/\/+$/, '')
+  if (!value) return '/api'
+  return value.endsWith('/api') ? value : `${value}/api`
+}
+
+const BASE_URL = resolveApiBaseUrl(import.meta.env.VITE_API_URL)
 
 const http = axios.create({
   baseURL: BASE_URL,

@@ -25,8 +25,12 @@ export default function PlotlyChart({ data, layout, config, className = '', styl
     let observer = null
     if (typeof ResizeObserver !== 'undefined') {
       observer = new ResizeObserver(() => {
+        // Plotly.Plots.resize returns a promise that rejects (asynchronously) when
+        // the plot div is hidden or being unmounted during a route transition.
+        if (!node.isConnected || node.offsetParent === null) return
         try {
-          Plotly.Plots.resize(node)
+          const pending = Plotly.Plots.resize(node)
+          if (pending && typeof pending.catch === 'function') pending.catch(() => {})
         } catch {
           // Ignore resize errors during teardown.
         }

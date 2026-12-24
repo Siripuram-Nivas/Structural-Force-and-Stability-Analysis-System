@@ -87,7 +87,58 @@ def test_overview_endpoint_lists_modules_templates_and_scope(client):
 def test_cors_headers_are_present_for_the_dev_frontend(client):
     response = client.get("/api/health", headers={"Origin": "http://localhost:5173"})
     assert response.status_code == 200
-    assert response.headers.get("access-control-allow-origin") == "*"
+    assert response.headers.get("access-control-allow-origin") == "http://localhost:5173"
+
+
+def test_cors_origin_parsing_with_env_var(monkeypatch):
+    """Test _parse_cors_origins with CORS_ORIGINS env var set."""
+    from backend.app.main import _parse_cors_origins
+    # Test with no env var (defaults to dev origins)
+    result = _parse_cors_origins(None)
+    assert "http://localhost:5173" in result
+    assert "http://127.0.0.1:8000" in result
+    # Test with custom comma-separated origins
+    result = _parse_cors_origins("https://example.com,https://app.example.com")
+    assert "https://example.com" in result
+    assert "https://app.example.com" in result
+    # Test with whitespace stripping
+    result = _parse_cors_origins("  https://a.com ,  https://b.com  ")
+    assert "https://a.com" in result
+    assert "https://b.com" in result
+
+
+def test_cors_origin_parsing_without_env_var(monkeypatch):
+    """Test _parse_cors_origins falls back to defaults when env var is empty."""
+    from backend.app.main import _parse_cors_origins
+    # Empty string should default
+    result = _parse_cors_origins("")
+    assert "http://localhost:5173" in result
+    # None should default
+    result = _parse_cors_origins(None)
+    assert "http://localhost:5173" in result
+
+
+def test_cors_origin_trailing_slash_normalization(monkeypatch):
+    """Test that trailing slashes are stripped from origins."""
+    from backend.app.main import _parse_cors_origins
+    result = _parse_cors_origins("http://example.com/")
+    assert "http://example.com" in result
+    assert "http://example.com/" not in result
+
+
+def test_cors_origin_parsing_with_production_origins(monkeypatch):
+    """Test that production origins are accepted when CORS_ORIGINS is set."""
+    from backend.app.main import _parse_cors_origins
+    result = _parse_cors_origins("https://your-frontend.onrender.com")
+    assert "https://your-frontend.onrender.com" in result
+
+
+def test_cors_dev_defaults_when_not_set(monkeypatch):
+    """Test that development defaults are used when CORS_ORIGINS is not set."""
+    from backend.app.main import _parse_cors_origins
+    result = _parse_cors_origins(None)
+    assert len(result) == 3
+    assert all(o.startswith("http://localhost") or o.startswith("http://127.0.0.1") for o in result)
 
 
 # --------------------------------------------------------------------------------------

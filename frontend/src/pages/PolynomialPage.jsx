@@ -308,7 +308,7 @@ export function PolynomialPage() {
         <SegmentedControl ariaLabel="Polynomial workflow" value={tab} onChange={changeTab} options={TABS} />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[390px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[390px_minmax(0,1fr)]">
         {/* Input column ----------------------------------------------------------- */}
         <div className="min-w-0 space-y-4">
           <div className="card p-4">
@@ -602,7 +602,7 @@ export function PolynomialPage() {
                     </div>
                   ) : null}
 
-                  <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)]">
+                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)]">
                     <div className="card p-4">
                       <SectionTitle icon={Hash} hint="computed with multiplicity · exact rational / surd labels where possible">
                         Roots
@@ -644,7 +644,7 @@ export function PolynomialPage() {
                       {analyze.quadratic ? (
                         <div className="mt-3 rounded-xl border border-line/35 bg-bg/25 p-3">
                           <p className="label mb-1.5">Quadratic formula detail</p>
-                          <div className="grid gap-x-5 gap-y-1 text-[11.5px] sm:grid-cols-2">
+                          <div className="grid grid-cols-1 gap-x-5 gap-y-1 text-[11.5px] sm:grid-cols-2">
                             <p className="flex justify-between gap-2 border-b border-line/20 pb-1">
                               <span className="text-muted">Discriminant Δ = b² − 4ac</span>
                               <span className="mono text-ink/90">{formatNumber(analyze.quadratic.discriminant, { digits: 5 })}</span>
@@ -690,7 +690,7 @@ export function PolynomialPage() {
                     </div>
                   </div>
 
-                  <div className="grid gap-4 lg:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                     <div className="card p-4">
                       <SectionTitle icon={Sigma} hint={rational?.note}>
                         Rational root theorem
@@ -903,7 +903,7 @@ export function PolynomialPage() {
                     <p className="mt-2 text-[11px] leading-relaxed text-muted">{formed.note}</p>
                   </div>
 
-                  <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
+                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
                     <div className="card p-4">
                       <SectionTitle icon={GitBranch} hint="each root with its residual in the expanded polynomial">
                         Given roots
@@ -961,7 +961,7 @@ export function PolynomialPage() {
                       </div>
                       <VerificationBadge verified={transformed.verification?.verified === true} />
                     </div>
-                    <div className="mt-3 grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center">
+                    <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-center">
                       <div className="rounded-xl border border-line/35 bg-bg/25 p-3">
                         <p className="label mb-1">Input · p(x)</p>
                         <p className="mono text-[13px] leading-relaxed break-words text-ink/90">{transformed.input_polynomial}</p>
@@ -1004,7 +1004,7 @@ export function PolynomialPage() {
                     </div>
                   </div>
 
-                  <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
+                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
                     <div className="card p-4">
                       <SectionTitle icon={Repeat} hint="every root r of p is sent to r′ = φ(r), and r′ is re-substituted into q">
                         Root mapping
@@ -1047,7 +1047,7 @@ export function PolynomialPage() {
                     <SectionTitle icon={Hash} hint="input and output roots computed independently">
                       Root comparison
                     </SectionTitle>
-                    <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div>
                         <p className="label mb-1.5">Roots of p</p>
                         <div className="flex flex-wrap gap-1.5">

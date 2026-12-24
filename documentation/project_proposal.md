@@ -55,7 +55,7 @@ STRUCTURA addresses both gaps with one integrated application:
 | O5 | Independently verify every answer | Residual bounds, NumPy/SciPy cross-checks, global and per-joint equilibrium, SVD rank, `AP = PD`, root substitution, Moore–Penrose identities, manual Jacobi SVD |
 | O6 | Cover all ten syllabus modules in one coherent product | Twelve pages map to ten modules; see the table in §4 |
 | O7 | Present results in a premium engineering interface | Dark mocha theme, self-hosted Space Grotesk / Inter / IBM Plex Mono, interactive SVG truss editor, Plotly charts, Lucide icons, responsive layout |
-| O8 | Be testable and reproducible | 177 backend tests, 73 frontend tests, 37 sample validations, documented model, architecture, syllabus mapping and testing strategy |
+| O8 | Be testable and reproducible | 178 backend tests, 77 frontend tests, 37 sample validations, documented model, architecture, syllabus mapping and testing strategy |
 
 ## 3. Scope
 
@@ -193,8 +193,8 @@ failures, singular matrices and rejected inputs never display a solution.
 | --- | --- |
 | Backend application | `backend/app/` (14 engine modules, services, API, models) |
 | Frontend application | `frontend/src/` (12 pages, reusable components, contexts, hooks, utils) |
-| Backend test suite (177 tests) | `tests/backend/` |
-| Frontend test suite (73 tests) | `tests/frontend/` + `frontend/src/test/setup.js` |
+| Backend test suite (178 tests) | `tests/backend/` |
+| Frontend test suite (77 tests) | `tests/frontend/` + `frontend/src/test/setup.js` |
 | Sample data and validator | `sample_data/` (27 payloads, `validate_samples.py` → 37 checks) |
 | Documentation | `documentation/` (this proposal, mathematical model, architecture, syllabus mapping, testing) |
 | Run instructions | `README.md` |
@@ -230,10 +230,10 @@ failures, singular matrices and rejected inputs never display a solution.
 | 1 | Mathematical engine: vectors, matrices, direct and iterative solvers | Done — backend tests green |
 | 2 | Structural solver: validation, method of joints, classification, stiffness, verification | Done — templates and sample cases verified |
 | 3 | Transformations, eigenvalues, SVD, polynomials, reciprocal equations | Done |
-| 4 | FastAPI routes, Pydantic schemas, error envelope, store, templates | Done — 177 backend tests pass |
+| 4 | FastAPI routes, Pydantic schemas, error envelope, store, templates | Done - 178 backend tests pass |
 | 5 | Frontend shell, theme, state management, API service, layout | Done |
 | 6 | Twelve pages and interactive components | Done — all pages wired to real endpoints |
-| 7 | Frontend tests and build | Done — 73 tests pass, production build succeeds |
+| 7 | Frontend tests and build | Done - 77 tests pass, production build succeeds |
 | 8 | Sample data, documentation, run scripts, final end-to-end smoke test | Done — 37/37 sample validations pass |
 
 ## 12. Summary

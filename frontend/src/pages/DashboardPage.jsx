@@ -53,31 +53,54 @@ export function DashboardPage() {
   const { structure, counts, loadTemplate, loadStructure, newStructure, source } = useStructure()
   const [workspace, setWorkspace] = useState({ overview: null, templates: [], saved: [] })
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const [errors, setErrors] = useState({ overview: null, templates: null, saved: null })
   const [busyId, setBusyId] = useState(null)
 
   const loadWorkspace = useCallback(async () => {
     setLoading(true)
-    setError(null)
-    try {
-      const [overview, templateList, savedList] = await Promise.all([api.overview(), api.templates(), api.listStructures()])
-      const summaries = templateList.templates || []
-      const details = await Promise.all(
-        summaries.map(async (summary) => {
-          try {
-            const detail = await api.template(summary.id)
-            return { ...summary, ...detail }
-          } catch {
-            return summary
-          }
-        }),
-      )
-      setWorkspace({ overview, templates: details, saved: savedList.structures || [] })
-    } catch (err) {
-      setError(err)
-    } finally {
-      setLoading(false)
+    setErrors({ overview: null, templates: null, saved: null })
+
+    // Load each section independently so a failure in one endpoint never
+    // blanks out the others. Each catch records a per-section error and the
+    // section renders its own empty/error state instead of crashing the page.
+    const fetchOverview = async () => {
+      try {
+        const overview = await api.overview()
+        setWorkspace((prev) => ({ ...prev, overview }))
+      } catch (err) {
+        setErrors((prev) => ({ ...prev, overview: err }))
+      }
     }
+    const fetchTemplates = async () => {
+      try {
+        const templateList = await api.templates()
+        const summaries = templateList.templates || []
+        const details = await Promise.all(
+          summaries.map(async (summary) => {
+            try {
+              const detail = await api.template(summary.id)
+              return { ...summary, ...detail }
+            } catch {
+              return summary
+            }
+          }),
+        )
+        setWorkspace((prev) => ({ ...prev, templates: details }))
+      } catch (err) {
+        setErrors((prev) => ({ ...prev, templates: err }))
+      }
+    }
+    const fetchSaved = async () => {
+      try {
+        const savedList = await api.listStructures()
+        setWorkspace((prev) => ({ ...prev, saved: savedList.structures || [] }))
+      } catch (err) {
+        setErrors((prev) => ({ ...prev, saved: err }))
+      }
+    }
+
+    await Promise.all([fetchOverview(), fetchTemplates(), fetchSaved()])
+    setLoading(false)
   }, [])
 
   useEffect(() => {
@@ -152,9 +175,7 @@ export function DashboardPage() {
         ]}
       />
 
-      {error ? <ErrorBanner error={error} title="Could not load the workspace" onRetry={loadWorkspace} className="mb-5" /> : null}
-
-      <section className="grid gap-4 xl:grid-cols-[1.3fr_0.7fr]">
+      <section className="grid grid-cols-1 gap-4 xl:grid-cols-[1.3fr_0.7fr]">
         {/* Active structure ---------------------------------------------------------- */}
         <div className="card p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -169,7 +190,7 @@ export function DashboardPage() {
             </div>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-[1fr_260px]">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-[1fr_260px]">
             <div className="min-w-0">
               <h2 className="text-[22px] leading-tight font-semibold text-ink">{structure.name || 'Untitled structure'}</h2>
               {structure.description ? (
@@ -336,7 +357,13 @@ export function DashboardPage() {
       <section className="mt-8">
         <SectionTitle
           icon={Boxes}
-          hint={loading ? 'loading…' : `${workspace.templates.length} from /api/templates`}
+          hint={
+            loading
+              ? 'loading…'
+              : errors.templates
+              ? `templates unavailable (${errors.templates.message || 'request failed'})`
+              : `${workspace.templates.length} from /api/templates`
+          }
           actions={
             <button type="button" className="btn btn-ghost btn-sm" onClick={loadWorkspace} disabled={loading}>
               <RefreshCw size={12} className={loading ? 'animate-spin' : ''} /> Refresh
@@ -346,14 +373,23 @@ export function DashboardPage() {
           Truss templates
         </SectionTitle>
 
-        {loading && !workspace.templates.length ? (
-          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        {errors.templates ? (
+          <ErrorBanner
+            error={errors.templates}
+            title="Templates could not be loaded"
+            onRetry={loadWorkspace}
+            className="mb-4"
+          />
+        ) : null}
+
+        {loading && !workspace.templates.length && !errors.templates ? (
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
             {Array.from({ length: 5 }).map((_, index) => (
               <div key={index} className="skel h-64" />
             ))}
           </div>
         ) : (
-          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
             {workspace.templates.map((template) => (
               <article key={template.id} className="card flex flex-col p-3.5">
                 <TrussThumbnail structure={template} height={132} />
@@ -390,11 +426,17 @@ export function DashboardPage() {
       </section>
 
       {/* Modules + saved ----------------------------------------------------------- */}
-      <section className="mt-8 grid gap-6 xl:grid-cols-[1.4fr_0.6fr]">
+      <section className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_0.6fr]">
         <div>
           <SectionTitle
             icon={BookOpen}
-            hint={overview ? `${overview.modules.length} modules` : 'loading…'}
+            hint={
+              loading
+                ? 'loading…'
+                : errors.overview
+                ? `overview unavailable (${errors.overview.message || 'request failed'})`
+                : `${overview?.modules?.length ?? 0} modules`
+            }
             actions={
               <Link to="/syllabus" className="btn btn-ghost btn-sm">
                 Full mapping <ArrowRight size={12} />
@@ -403,14 +445,24 @@ export function DashboardPage() {
           >
             Syllabus modules in this workbench
           </SectionTitle>
-          {loading && !overview ? (
-            <div className="grid gap-3 sm:grid-cols-2">
+
+          {errors.overview ? (
+            <ErrorBanner
+              error={errors.overview}
+              title="Module overview could not be loaded"
+              onRetry={loadWorkspace}
+              className="mb-4"
+            />
+          ) : null}
+
+          {loading && !overview && !errors.overview ? (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {Array.from({ length: 4 }).map((_, index) => (
                 <div key={index} className="skel h-36" />
               ))}
             </div>
           ) : (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {(overview?.modules || []).map((module) => (
                 <article key={module.id} className="card p-4">
                   <div className="flex items-start gap-3">
@@ -445,10 +497,29 @@ export function DashboardPage() {
         </div>
 
         <div>
-          <SectionTitle icon={FolderOpen} hint="stored by the API">
+          <SectionTitle
+            icon={FolderOpen}
+            hint={
+              loading
+                ? 'loading…'
+                : errors.saved
+                ? `saved projects unavailable (${errors.saved.message || 'request failed'})`
+                : 'stored by the API'
+            }
+          >
             Saved projects
           </SectionTitle>
-          {loading && !workspace.saved.length ? (
+
+          {errors.saved ? (
+            <ErrorBanner
+              error={errors.saved}
+              title="Saved projects could not be loaded"
+              onRetry={loadWorkspace}
+              className="mb-4"
+            />
+          ) : null}
+
+          {loading && !workspace.saved.length && !errors.saved ? (
             <LoadingBlock label="Loading saved projects…" rows={3} />
           ) : workspace.saved.length ? (
             <ul className="space-y-2">
@@ -501,7 +572,7 @@ export function DashboardPage() {
         </div>
       </section>
 
-      {loading && !workspace.templates.length ? (
+      {loading && !workspace.templates.length && !errors.templates && !errors.overview && !errors.saved ? (
         <p className="mt-6 flex items-center gap-2 text-[11.5px] text-muted">
           <Spinner size={12} /> Loading templates, modules and saved projects…
         </p>

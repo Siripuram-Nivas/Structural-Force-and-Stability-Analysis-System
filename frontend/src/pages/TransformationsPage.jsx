@@ -132,7 +132,7 @@ export function TransformationsPage() {
         ]}
       />
 
-      <div className="grid gap-4 xl:grid-cols-[390px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[390px_minmax(0,1fr)]">
         {/* Inputs ----------------------------------------------------------------- */}
         <div className="min-w-0 space-y-4">
           <div className="card p-4">
@@ -231,7 +231,7 @@ export function TransformationsPage() {
                 <StatCard label="Area scale" value={formatNumber(result.area_scale_factor, { digits: 4 })} hint="|det T|" tone={result.properties?.singular ? 'warning' : 'neutral'} small />
               </div>
 
-              <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
                 <div className="card p-4">
                   <SectionTitle icon={RotateCcw} hint="SVG · unit square (dashed) and its image">
                     Geometric action of T
@@ -277,7 +277,7 @@ export function TransformationsPage() {
                 </div>
               </div>
 
-              <div className="grid gap-4 lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <div className="card p-4">
                   <SectionTitle icon={Grid3x3} hint="rank, determinant, eigenvalues">
                     Matrix properties

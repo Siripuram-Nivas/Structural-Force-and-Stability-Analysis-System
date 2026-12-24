@@ -479,6 +479,26 @@ def test_compare_endpoint_handles_singular_matrix_without_crashing(client):
     assert "not every method" in data["verification"]["note"].lower() or "Not every method" in data["verification"]["note"]
 
 
+def test_compare_endpoint_handles_iterative_math_errors_without_500(client):
+    # Zero diagonal in a singular system makes both iterative methods raise MathError;
+    # every failure must become an error row, never an HTTP 500.
+    response = client.post("/api/solve/compare", json={"A": [[0, 1], [1, 0]], "b": [1, 2]})
+    assert response.status_code == 200
+    data = response.json()
+    by_method = {entry["method"]: entry for entry in data["entries"]}
+    assert len(data["entries"]) == 5
+    for method in ("jacobi", "gauss_seidel"):
+        assert by_method[method]["status"] == "error"
+        assert by_method[method]["verified"] is False
+        assert by_method[method]["solution"] is None
+        assert by_method[method]["error"]["code"] == "ZERO_DIAGONAL"
+        assert by_method[method]["method_name"]
+    assert by_method["lu"]["status"] == "unique"
+    assert by_method["lu"]["solution"] == pytest.approx([2.0, 1.0], abs=1e-9)
+    assert data["verification"]["verified"] is False
+    assert set(data["errors"].keys()) == {"jacobi", "gauss_seidel"}
+
+
 def test_solver_validation_errors_use_uniform_envelope(client):
     ragged = client.post("/api/solve/gaussian", json={"A": [[1, 2], [3]], "b": [1, 2]})
     assert ragged.status_code == 422

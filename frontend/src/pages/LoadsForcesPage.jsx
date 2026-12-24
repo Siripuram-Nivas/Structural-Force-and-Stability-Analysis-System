@@ -60,8 +60,9 @@ export function LoadsForcesPage() {
         }),
       )
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
+    // `forces` and `vectors` must be dependencies: the Resolve button calls
+    // runLab() with no arguments, so the defaults must close over current state.
+    [forces, vectors, lab.run],
   )
 
   useEffect(() => {

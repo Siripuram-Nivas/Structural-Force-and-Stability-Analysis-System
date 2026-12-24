@@ -143,6 +143,24 @@ describe('<LoadsForcesPage />', () => {
     expect(screen.queryByText('Verification failed')).not.toBeInTheDocument()
   })
 
+  it('submits edited forces and vectors when Resolve & verify is pressed (no stale defaults)', async () => {
+    renderLoads()
+    await waitFor(() => expect(api.forces).toHaveBeenCalledTimes(1), WAIT)
+
+    fireEvent.change(screen.getByLabelText('Force 1 magnitude'), { target: { value: '5' } })
+    fireEvent.change(screen.getByLabelText('Force 1 angle'), { target: { value: '90' } })
+    fireEvent.change(screen.getByLabelText('Vector 1 Fx'), { target: { value: '3' } })
+    fireEvent.change(screen.getByLabelText('Vector 1 Fy'), { target: { value: '4' } })
+    fireEvent.click(screen.getByRole('button', { name: /Resolve & verify/i }))
+
+    await waitFor(() => expect(api.forces).toHaveBeenCalledTimes(2), WAIT)
+    const body = api.forces.mock.calls[1][0]
+    expect(body.forces[0]).toMatchObject({ label: 'P₁', magnitude: 5, angle_deg: 90 })
+    expect(body.forces[1]).toMatchObject({ label: 'P₂', magnitude: 6, angle_deg: 0 })
+    expect(body.vectors[0]).toMatchObject({ fx: 3, fy: 4, fz: 0 })
+    expect(body.vectors[1]).toMatchObject({ fx: 6, fy: 0, fz: 0 })
+  })
+
   it('surfaces a rejected force request in an alert banner instead of stale results', async () => {
     api.forces.mockRejectedValue({ code: 'INVALID_FORCE', message: 'Angle must be finite.', details: {} })
     renderLoads()
@@ -275,13 +293,15 @@ describe('<DashboardPage />', () => {
     expect(screen.getByText('Equilibrium verification')).toBeInTheDocument()
   })
 
-  it('shows a retryable error banner when the workspace cannot be loaded', async () => {
+  it('shows a retryable error banner when the workspace overview cannot be loaded', async () => {
     api.overview.mockRejectedValue({ code: 'OVERVIEW_DOWN', message: 'Overview unavailable.' })
     renderDashboard()
 
+    // The overview section fails independently; templates and saved projects still load.
     const alert = await screen.findByRole('alert', {}, WAIT)
-    expect(alert).toHaveTextContent('Could not load the workspace')
+    expect(alert).toHaveTextContent('Module overview could not be loaded')
     expect(alert).toHaveTextContent('OVERVIEW_DOWN')
+    expect(alert).toHaveTextContent('Overview unavailable.')
     expect(screen.getByRole('button', { name: /Retry|Try again|Reload/i })).toBeInTheDocument()
   })
 })

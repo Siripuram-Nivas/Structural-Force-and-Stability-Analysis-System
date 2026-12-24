@@ -1,0 +1,36 @@
+# STRUCTURA - Render deployment configuration
+#
+# Tells Render how to build and run the STRUCTURA backend API. Committed to
+# the repository so Render can auto-detect and correctly build the service.
+# This file does not change any Render dashboard settings; it only documents
+# the intended build and start commands.
+#
+# Required environment variables (set in the Render dashboard):
+#   PORT                Injected by Render automatically (do not set manually).
+#   STRUCTURA_DATA_FILE Optional. Path to the JSON structures store.
+#                       Defaults to backend/data/structures.json.
+#                       On Render's free tier the filesystem is ephemeral:
+#                       data will not survive redeployment. For persistence,
+#                       configure a Render persistent disk and set STRUCTURA_DATA_FILE
+#                       to /opt/render/project/data/structures.json or a path
+#                       on the attached disk.
+#                       The application will create the parent directory if needed.
+#
+# The frontend is built and served separately. Give it VITE_API_URL =
+# <backend URL> (for example https://structura-backend-xxxx.onrender.com) so
+# browser requests reach this API. See frontend/vite.config.js and
+# frontend/src/services/api.js.
+
+services:
+  - type: web
+    name: structura-backend
+    env: python
+    buildCommand: "pip install -r backend/requirements.txt"
+    startCommand: "cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11"
+      - key: STRUCTURA_DATA_FILE
+        value: "backend/data/structures.json"
+      - key: CORS_ORIGINS
+        value: "http://localhost:5173,http://127.0.0.1:5173,http://127.0.0.1:8000"

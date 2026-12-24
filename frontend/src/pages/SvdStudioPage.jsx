@@ -140,7 +140,7 @@ export function SvdStudioPage() {
         ]}
       />
 
-      <div className="grid gap-4 xl:grid-cols-[390px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[390px_minmax(0,1fr)]">
         {/* Input ------------------------------------------------------------------ */}
         <div className="min-w-0 space-y-4">
           <div className="card p-4">
@@ -300,7 +300,7 @@ export function SvdStudioPage() {
                     />
                   </div>
                 </div>
-                <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
                   <div className="rounded-lg border border-line/30 bg-bg/25 px-3 py-2">
                     <p className="text-[10.5px] text-muted">Reconstruction ‖A − UΣVᵀ‖_F</p>
                     <p className="mono mt-0.5 text-[12.5px] text-ink/90">{formatResidual(result.reconstruction?.frobenius_error)}</p>
@@ -348,7 +348,7 @@ export function SvdStudioPage() {
               </div>
 
               {/* Spectrum chart + table */}
-              <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,380px)]">
+              <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,380px)]">
                 <div className="card p-4">
                   <SectionTitle icon={Activity} hint="bar = σᵢ · line = cumulative energy Σσⱼ² / ‖A‖_F²">
                     Singular value spectrum
@@ -445,7 +445,7 @@ export function SvdStudioPage() {
                 <SectionTitle icon={Compass} hint="the SVD exposes all four fundamental subspaces with orthonormal bases">
                   Four subspaces from the SVD
                 </SectionTitle>
-                <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
                   <div className="rounded-xl border border-line/35 bg-bg/25 p-3.5">
                     <div className="mb-2 flex items-center justify-between gap-2">
                       <h3 className="text-[12.5px] font-semibold text-ink">Column space / range(A)</h3>
@@ -481,7 +481,7 @@ export function SvdStudioPage() {
                 </div>
               </div>
 
-              <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+              <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 {/* Pseudo-inverse */}
                 <div className="card p-4">
                   <SectionTitle
@@ -577,7 +577,7 @@ export function SvdStudioPage() {
                     </SectionTitle>
                     {result.manual_jacobi?.available ? (
                       <>
-                        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                        <div className="grid grid-cols-2 gap-2.5">
                           <StatCard label="Converged" value={result.manual_jacobi.converged ? 'yes' : 'no'} hint={`${result.manual_jacobi.sweeps} sweep(s)`} tone={result.manual_jacobi.converged ? 'success' : 'warning'} small />
                           <StatCard label="Rank from Jacobi σ" value={result.manual_jacobi.rank} hint="same rank decision" small />
                           <StatCard label="Max σ difference" value={formatResidual(result.manual_jacobi.max_singular_value_difference)} hint={`bound ${formatResidual(result.manual_jacobi.bound)}`} small />
