@@ -55,8 +55,7 @@ export function MatrixLabPage() {
     (A = matrix) => {
       task.run(() => api.matrixAnalyze({ A }))
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
+    [matrix, task.run],
   )
 
   useEffect(() => {

@@ -40,19 +40,23 @@ export function MatrixEditor({
   const [invalid, setInvalid] = useState(() => new Set())
   const [focused, setFocused] = useState(null)
   const refs = useRef([])
+  const lastCommittedRef = useRef(null)
 
-  // A dimension change (or a remounted editor) resets the text drafts.
+  // Sync text drafts when `value` changes externally (e.g. preset/reset or resize),
+  // without clobbering in-progress edits from this editor.
   useEffect(() => {
+    if (value === lastCommittedRef.current) return
+    lastCommittedRef.current = null
     setDrafts(normalize(value, minRows, minCols).map((row) => row.map(toText)))
     setInvalid(new Set())
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shapeKey])
+  }, [value, minRows, minCols])
 
   useEffect(() => {
     onValidityChange?.(invalid.size > 0)
   }, [invalid, onValidityChange])
 
   const commit = (matrix) => {
+    lastCommittedRef.current = matrix
     onChange(matrix)
   }
 

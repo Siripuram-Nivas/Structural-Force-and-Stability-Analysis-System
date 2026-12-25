@@ -71,6 +71,91 @@ describe('<MatrixLabPage />', () => {
     expect(alert).toHaveTextContent('A must contain only finite numbers.')
     expect(screen.queryByText('Reduced row echelon form')).not.toBeInTheDocument()
   })
+
+  it('submits edited integer, negative, and decimal cell values when clicking Analyse A', async () => {
+    api.matrixAnalyze.mockResolvedValue(fixtures.matrix_default)
+    renderWithProviders(<MatrixLabPage />)
+    await screen.findByText('Reduced row echelon form')
+
+    fireEvent.change(screen.getByLabelText('A entry row 1 column 1'), { target: { value: '1' } })
+    fireEvent.change(screen.getByLabelText('A entry row 1 column 2'), { target: { value: '-2.5' } })
+    fireEvent.change(screen.getByLabelText('A entry row 2 column 1'), { target: { value: '3' } })
+    fireEvent.change(screen.getByLabelText('A entry row 2 column 2'), { target: { value: '4' } })
+
+    fireEvent.click(screen.getByRole('button', { name: /Analyse A/ }))
+
+    await waitFor(() =>
+      expect(api.matrixAnalyze).toHaveBeenLastCalledWith({
+        A: [[1, -2.5], [3, 4]],
+      }),
+    )
+  })
+
+  it('updates dimensions with row/column controls and submits the resized matrix', async () => {
+    api.matrixAnalyze.mockResolvedValue(fixtures.matrix_default)
+    renderWithProviders(<MatrixLabPage />)
+    await screen.findByText('Reduced row echelon form')
+
+    fireEvent.click(screen.getByTitle('Add column'))
+    expect(screen.getByLabelText('A entry row 1 column 3')).toHaveValue('0')
+
+    fireEvent.change(screen.getByLabelText('A entry row 1 column 3'), { target: { value: '7' } })
+    fireEvent.click(screen.getByRole('button', { name: /Analyse matrix/ }))
+
+    await waitFor(() =>
+      expect(api.matrixAnalyze).toHaveBeenLastCalledWith({
+        A: [[4, 1, 7], [2, 3, 0]],
+      }),
+    )
+  })
+
+  it('disables Analyse on invalid cell input and restores inputs when selecting a same-size preset', async () => {
+    api.matrixAnalyze
+      .mockResolvedValueOnce(fixtures.matrix_default)
+      .mockResolvedValueOnce(fixtures.matrix_singular)
+    renderWithProviders(<MatrixLabPage />)
+    await screen.findByText('Reduced row echelon form')
+
+    const cell11 = screen.getByLabelText('A entry row 1 column 1')
+    fireEvent.change(cell11, { target: { value: '' } })
+    expect(cell11).toHaveAttribute('aria-invalid', 'true')
+    expect(screen.getByRole('button', { name: /Analyse A/ })).toBeDisabled()
+    expect(screen.getByRole('button', { name: /Analyse matrix/ })).toBeDisabled()
+
+    // Selecting a 2x2 preset (same shape) must sync drafts and clear invalid state.
+    fireEvent.click(screen.getByRole('button', { name: /2×2 singular/ }))
+
+    await waitFor(() =>
+      expect(api.matrixAnalyze).toHaveBeenLastCalledWith({
+        A: [[1, 2], [2, 4]],
+      }),
+    )
+    expect(screen.getByLabelText('A entry row 1 column 1')).toHaveValue('1')
+    expect(screen.getByLabelText('A entry row 2 column 2')).toHaveValue('4')
+    expect(screen.getByRole('button', { name: /Analyse A/ })).not.toBeDisabled()
+  })
+
+  it('retries with the current edited matrix after a backend error', async () => {
+    api.matrixAnalyze
+      .mockResolvedValueOnce(fixtures.matrix_default)
+      .mockRejectedValueOnce({ code: 'NETWORK_ERROR', message: 'Backend offline.', details: {} })
+      .mockResolvedValueOnce(fixtures.matrix_default)
+    renderWithProviders(<MatrixLabPage />)
+    await screen.findByText('Reduced row echelon form')
+
+    fireEvent.change(screen.getByLabelText('A entry row 1 column 1'), { target: { value: '9' } })
+    fireEvent.click(screen.getByRole('button', { name: /Analyse A/ }))
+
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent('Backend offline.')
+
+    fireEvent.click(screen.getByRole('button', { name: /Retry/ }))
+    await waitFor(() =>
+      expect(api.matrixAnalyze).toHaveBeenLastCalledWith({
+        A: [[9, 1], [2, 3]],
+      }),
+    )
+  })
 })
 
 describe('<EquationSolverPage />', () => {
